@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تفقيط المبالغ بالعربي والإنجليزي | Tafqeet: amount in Arabic words</title>
+  <meta name="description" content="اكتب المبلغ بالحروف (تفقيط) بالعربي والإنجليزي للفواتير والشيكات والسندات: ريال سعودي، دولار، درهم، دينار وغيرها. Convert money amounts to Arabic and English words.">
+  <meta property="og:title" content="تفقيط المبالغ | Tafqeet">
+  <meta property="og:description" content="المبلغ بالحروف بالعربي والإنجليزي، مجاناً وبدون تسجيل.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span>✍️</span> <span data-i18n="appName"></span></div>
+    <button id="uiLangBtn" type="button"></button>
+  </header>
+
+  <main class="wrap">
+    <section class="card hero">
+      <h1 data-i18n="heroTitle"></h1>
+      <p data-i18n="heroSub"></p>
+    </section>
+
+    <section class="card">
+      <div class="grid">
+        <label><span data-i18n="amount"></span><input id="amount" type="text" inputmode="decimal" class="amount-input ltr" value="1235.50" autocomplete="off"></label>
+        <label><span data-i18n="currency"></span><select id="currency"></select></label>
+      </div>
+      <div class="opts">
+        <label class="check"><input type="checkbox" id="optPrefix" checked> <span data-i18n="optPrefix"></span></label>
+        <label class="check"><input type="checkbox" id="optAdj" checked> <span data-i18n="optAdj"></span></label>
+        <label class="check"><input type="checkbox" id="optMia"> <span data-i18n="optMia"></span></label>
+      </div>
+
+      <div id="out" class="out" aria-live="polite">
+        <div class="res">
+          <div class="res-label" data-i18n="arabic"></div>
+          <div id="outAr" class="res-text" dir="rtl"></div>
+          <button type="button" class="copy" data-copy="outAr" data-i18n="copy"></button>
+        </div>
+        <div class="res">
+          <div class="res-label" data-i18n="english"></div>
+          <div id="outEn" class="res-text" dir="ltr"></div>
+          <button type="button" class="copy" data-copy="outEn" data-i18n="copy"></button>
+        </div>
+        <div class="res">
+          <div class="res-label" data-i18n="formatted"></div>
+          <div id="outNum" class="res-text ltr"></div>
+        </div>
+      </div>
+      <p id="err" class="warn" hidden></p>
+      <div class="actions"><button type="button" id="shareBtn" data-i18n="share"></button></div>
+    </section>
+
+    <section class="card">
+      <h2 class="h2" data-i18n="devTitle"></h2>
+      <pre class="code ltr"><code>&lt;script src="https://amenalseady11.github.io/tafqeet-js/tafqeet.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  Tafqeet.tafqeet(1235.5);
+  // "فقط ألف ومائتان وخمسة وثلاثون ريالاً سعودياً وخمسون هللة لا غير"
+  Tafqeet.tafqeetEn(1235.5);
+  // "One thousand two hundred thirty-five Saudi Riyals and fifty Halalas only"
+&lt;/script&gt;</code></pre>
+    </section>
+
+    <p class="note" data-i18n="note"></p>
+  </main>
+
+  <footer class="footer">
+    <span data-i18n="footer"></span> ·
+    <a href="https://github.com/amenalseady11/tafqeet-js" target="_blank" rel="noopener">GitHub</a>
+  </footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="tafqeet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

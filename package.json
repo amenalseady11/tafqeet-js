@@ -1,0 +1,15 @@
+{
+  "name": "tafqeet-js",
+  "version": "1.0.0",
+  "description": "Write money amounts in Arabic and English words (tafqeet) for invoices and cheques: SAR, USD, AED, KWD and more. Zero dependencies.",
+  "main": "tafqeet.js",
+  "types": "tafqeet.d.ts",
+  "files": ["tafqeet.js", "tafqeet.d.ts"],
+  "scripts": { "test": "node --test" },
+  "keywords": ["tafqeet", "arabic", "number-to-words", "amount-in-words", "invoice", "saudi", "riyal", "zatca", "تفقيط"],
+  "author": "Ameen Naji (https://github.com/amenalseady11)",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/amenalseady11/tafqeet-js.git" },
+  "homepage": "https://amenalseady11.github.io/tafqeet-js/",
+  "engines": { "node": ">=16" }
+}
